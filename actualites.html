@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actualités — Namaf Consulting</title>
+<meta name="description" content="Les dernières actualités de Namaf Consulting : vie de l'entreprise, partenariats, sécurité sur nos sites du Katanga.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <img src="assets/media/Namaf-Consulting-Logo.jpg" alt="Namaf Consulting">
+      <span class="logo-text">
+        <span>NAMAF CONSULTING</span>
+        <span>SARL · LUBUMBASHI · RDC</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="index.html#services">Ce que nous faisons</a></li>
+        <li><a href="index.html#apropos">À propos</a></li>
+        <li><a href="actualites.html" class="active">Actualités</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <a href="index.html#contact" class="btn btn-primary">Demander un devis</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="hazard-divider" aria-hidden="true"></div>
+
+<section style="padding-bottom: var(--space-4);">
+  <div class="container">
+    <p class="eyebrow">Fil d'information</p>
+    <h1 style="font-size:clamp(2.2rem,4.5vw,3.4rem);">Actualités</h1>
+    <p style="max-width:560px;">Vie de l'entreprise, partenariats techniques et sécurité sur nos sites — les dernières nouvelles de Namaf Consulting.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="container">
+    <div id="news-grid" class="news-grid">
+      <!-- Injecté par js/actualites.js -->
+    </div>
+  </div>
+</section>
+
+<div class="hazard-divider" aria-hidden="true"></div>
+
+<!-- MODALE ESPACE ADMIN -->
+<div id="admin-modal" class="modal-overlay" hidden>
+  <div class="modal-box">
+    <button type="button" id="modal-close" class="modal-close" aria-label="Fermer">✕</button>
+
+    <p class="eyebrow">Espace réservé</p>
+    <h2 style="font-size:1.6rem;">Espace administrateur</h2>
+    <p style="max-width:520px;">Connectez-vous pour publier, modifier ou supprimer une actualité. Démo côté navigateur — voir le README pour brancher un vrai backend multi-utilisateurs.</p>
+
+    <span id="admin-badge" class="admin-badge" hidden>Connecté en tant qu'administrateur</span>
+
+    <!-- Formulaire de connexion -->
+    <form id="login-form" class="admin-login">
+      <div>
+        <label for="admin-password">Mot de passe admin</label>
+        <input id="admin-password" type="password" placeholder="••••••••" required>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Se connecter</button>
+        <span id="login-msg" class="form-msg"></span>
+      </div>
+    </form>
+
+    <!-- Panneau admin (visible une fois connecté) -->
+    <div id="admin-panel" class="admin-panel" hidden>
+      <div class="form-actions" style="justify-content:flex-end; margin-bottom: var(--space-3);">
+        <button id="logout-btn" type="button" class="btn btn-ghost">Se déconnecter</button>
+      </div>
+
+      <form id="news-form" class="form-grid">
+        <div class="full">
+          <label for="title">Titre</label>
+          <input id="title" name="title" type="text" placeholder="Titre de l'actualité" required>
+        </div>
+        <div>
+          <label for="category">Catégorie</label>
+          <input id="category" name="category" type="text" placeholder="Ex. Sécurité, Partenariats…">
+        </div>
+        <div>
+          <label for="date">Date</label>
+          <input id="date" name="date" type="date">
+        </div>
+        <div class="full">
+          <label for="image">URL de l'image (optionnel)</label>
+          <input id="image" name="image" type="url" placeholder="https://…">
+        </div>
+        <div class="full">
+          <label for="excerpt">Résumé (affiché sur la carte)</label>
+          <textarea id="excerpt" name="excerpt" placeholder="Résumé en 1-2 phrases" required></textarea>
+        </div>
+        <div class="full">
+          <label for="content">Contenu complet</label>
+          <textarea id="content" name="content" placeholder="Texte complet de l'actualité"></textarea>
+        </div>
+        <div class="full form-actions">
+          <button type="submit" class="btn btn-primary"><span id="form-submit-label">Publier</span></button>
+          <button id="cancel-edit" type="button" class="btn btn-ghost">Annuler l'édition</button>
+          <span id="form-msg" class="form-msg"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>NAMAF CONSULTING SARL</h4>
+        <p>Ingénierie et équipements pour l'industrie minière du Katanga, depuis 2011.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html#services">Ce que nous faisons</a></li>
+          <li><a href="index.html#apropos">À propos</a></li>
+          <li><a href="actualites.html">Actualités</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">Confidentialité</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Avenue Kapenda, Lubumbashi</li>
+          <li><a href="tel:+243819589461">+243 81 958 9461</a></li>
+          <li><a href="mailto:info@namafconsulting.com">info@namafconsulting.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year></span> Namaf Consulting SARL. Tous droits réservés.</span>
+      <span style="display:flex; align-items:center; gap:var(--space-2);">
+        Lubumbashi, République Démocratique du Congo
+        <button type="button" id="admin-trigger" class="footer-admin-btn">Admin</button>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/actualites.js"></script>
+</body>
+</html>
